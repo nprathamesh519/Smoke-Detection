@@ -691,6 +691,58 @@ The Streamlit UI (`dashboard/app.py`) has been redesigned for non-technical user
 
 - **UI Redesign Reports (`outputs/ui_redesign/`):** `ui_redesign_report.md`, `page_implementation_report.md`, `testing_report.md`, `before_after_ui_notes.md`, `known_limitations.md`.
 
+---
+
+## Running SmokeVision AI on Another Laptop (GitHub / ZIP Setup)
+
+Follow these exact steps to run **SmokeVision AI** on a new Windows laptop after downloading the project ZIP (or cloning from GitHub).
+
+### 1. System Requirements
+- **Python 3.11** (64-bit, e.g. `3.11.9`) — check **"Add Python to PATH"** during installation.
+- **Node.js (LTS, v18+ or v20+)** — needed to build the React frontend (`frontend/`).
+- **NVIDIA GPU Driver** (supporting CUDA 12.6) — optional; if the laptop has no NVIDIA GPU, the app automatically falls back to CPU.
+
+### 2. Required Model Files (`checkpoints/`)
+Make sure the following 3 files exist inside `checkpoints/` on the new laptop (note: `.gitignore` excludes `checkpoints/**` by default, so copy them manually or allow them before pushing):
+- `checkpoints/best_model.pth` (SmokeNet-Lite trained weights)
+- `checkpoints/yolov8n.pt` (YOLOv8n person detection weights)
+- `checkpoints/face_detection_yunet_2023mar.onnx` (OpenCV YuNet face detection model)
+
+### 3. Install Python Environment & Dependencies
+Open PowerShell inside the extracted project folder and run:
+
+```powershell
+# 1. Create and activate Python virtual environment
+python -m venv venv
+.\venv\Scripts\activate
+
+# 2. Install PyTorch (choose ONE of the two lines below)
+# Option A — Laptop WITH NVIDIA GPU (CUDA 12.6):
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+# Option B — Laptop WITHOUT NVIDIA GPU (CPU only):
+# pip install torch torchvision
+
+# 3. Install project dependencies + YOLO & multipart upload support
+pip install -r requirements.txt
+pip install ultralytics python-multipart
+```
+
+### 4. Build the React Frontend
+```powershell
+cd frontend
+npm install
+npm run build
+cd ..
+```
+
+### 5. Run the Application
+```powershell
+start_smokevision.bat
+```
+
+The launcher starts the FastAPI AI backend, serves the React production build, and opens the app in your browser automatically. To stop all processes cleanly, run `stop_smokevision.bat`.
+
+
 
 
 
