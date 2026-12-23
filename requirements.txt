@@ -1,0 +1,29 @@
+# PyTorch with NVIDIA CUDA 12.6 runtime (install via:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+# )
+torch
+torchvision
+
+# Computer Vision & Imaging
+opencv-python
+numpy
+Pillow
+
+# Backend API
+fastapi
+uvicorn
+pydantic
+python-dotenv
+PyYAML
+
+# Dashboard
+streamlit
+requests
+
+# Cloud Storage (Supabase)
+supabase
+
+# System Diagnostics & Testing
+psutil
+httpx
+pytest

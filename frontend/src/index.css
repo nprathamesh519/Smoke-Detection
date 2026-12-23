@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #f8fbff;
+    color: #0f172a;
+    font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.ice-card {
+  background: #ffffff;
+  border: 1px solid #e2ecf7;
+  box-shadow: 0 4px 20px -4px rgba(15, 23, 42, 0.05);
+}
+
+.ice-panel {
+  background: #f0f7ff;
+  border: 1px solid #d7e7fb;
+}

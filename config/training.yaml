@@ -1,0 +1,53 @@
+model:
+  name: SmokeNet-Lite
+  input_width: 256
+  input_height: 256
+
+training:
+  epochs: 30
+  batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  max_grad_norm: 1.0
+  seed: 42
+  early_stopping_patience: 7
+  samples_per_epoch: 4000
+
+optimizer:
+  name: AdamW
+
+scheduler:
+  name: CosineAnnealingLR
+
+precision:
+  mode: fp32
+  experimental_fp16: false
+
+dataset:
+  manifest_path: dataset/metadata/processed_paired_manifest.csv
+  balance_sources: true
+  reside_weight: 0.5
+  hcgan_weight: 0.5
+
+augmentation:
+  enabled: true
+  horizontal_flip_prob: 0.5
+  vertical_flip_prob: 0.25
+  rotate90_prob: 0.5
+  random_crop_prob: 0.0
+
+loss:
+  charbonnier_weight: 0.70
+  ssim_weight: 0.30
+  charbonnier_eps: 0.001
+
+loader:
+  num_workers: 0
+  pin_memory: true
+  persistent_workers: false
+
+checkpoint:
+  checkpoint_dir: checkpoints
+  save_latest_every_epoch: true
+  save_best_model: true

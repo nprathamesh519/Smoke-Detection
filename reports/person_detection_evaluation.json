@@ -1,0 +1,28 @@
+{
+  "model": {
+    "model_name": "YOLOv8n (person)",
+    "loaded": true,
+    "load_count": 1,
+    "device": "cuda",
+    "weights_path": "C:\\Users\\prath\\OneDrive\\Desktop\\Smoke\\checkpoints\\yolov8n.pt",
+    "weights_exists": true,
+    "model_size_mb": 6.25,
+    "confidence_threshold": 0.35,
+    "iou_threshold": 0.45,
+    "last_error": null
+  },
+  "load_ms": 514.05,
+  "blank_frame_detections": 0,
+  "blank_frame_infer_ms": 795.17,
+  "avg_infer_ms": 29.23,
+  "approx_fps": 34.21,
+  "cuda_allocated_mb": 28.74,
+  "fo_haze_evaluated": 20,
+  "fo_haze_original_detections": 0,
+  "fo_haze_enhanced_detections": 0,
+  "fo_haze_clear_reference_detections": 0,
+  "real_smoke_evaluated": 20,
+  "real_smoke_original_detections": 0,
+  "real_smoke_enhanced_detections": 0,
+  "ground_truth_annotations_present": false
+}

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SmokeVision AI</string>
+    <string name="camera_permission_rationale">Camera access is required solely to capture live frames when you explicitly press Start Streaming and send them to your local laptop FastAPI server.</string>
+    <string name="internet_permission_rationale">Network access is required to communicate over your private local Wi-Fi network with the laptop AI backend.</string>
+</resources>

@@ -1,0 +1,64 @@
+camera:
+  capture_width: 1280
+  capture_height: 720
+  target_fps: 30
+
+model:
+  name: SmokeNet-Lite
+  input_channels: 3
+  output_channels: 3
+  input_width: 256
+  input_height: 256
+  encoder_channels: [32, 64, 128, 192]
+  residual_blocks: 2
+  attention_enabled: true
+  residual_output: true
+  use_depthwise_separable: true
+  device: auto
+  precision: fp32
+  checkpoint_path: checkpoints/best_model.pth
+  min_free_vram_mb: 256.0
+
+processing:
+  enable_gpu: true
+  enable_fp16: false
+  enhancement_enabled: true
+  max_frame_queue: 2
+  drop_stale_frames: true
+  jpeg_quality: 85
+  target_stream_fps: 30
+  max_frame_bytes: 10485760
+
+server:
+  host: 127.0.0.1
+  lan_mode: false
+  lan_host: 0.0.0.0
+  port: 8000
+  cors_origins:
+    - http://localhost:8501
+    - http://127.0.0.1:8501
+    - http://localhost:5173
+    - http://127.0.0.1:5173
+    - https://localhost:5173
+    - https://127.0.0.1:5173
+
+dashboard:
+  port: 8501
+  backend_url: http://127.0.0.1:8000
+
+storage:
+  provider: local
+  supabase_backup_enabled: true
+  bucket: smoke-datasets
+  local_dataset_dir: dataset
+
+preprocessing:
+  target_width: 256
+  target_height: 256
+  output_format: png
+  aspect_strategy: letterbox
+  workers: 1
+  random_seed: 42
+  reside_train_ratio: 0.9
+  min_free_ssd_gb: 15.0
+  exclude_trans_maps: true

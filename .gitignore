@@ -1,0 +1,66 @@
+# Python environments and bytecode
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Datasets and large archives
+*.zip
+*.tar
+*.tar.gz
+*.7z
+dataset/raw/**
+dataset/processed/**
+dataset/metadata/**
+!dataset/**/.gitkeep
+
+# Model checkpoints, outputs, and logs
+checkpoints/**
+!checkpoints/.gitkeep
+outputs/**
+!outputs/.gitkeep
+logs/**
+!logs/.gitkeep
+
+# Testing and tooling caches
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+runtime/
+
+# OS and IDE files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Android / Gradle build outputs and signing keys
+.gradle/
+local.properties
+mobile/android/.gradle/
+mobile/android/**/build/
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# React frontend build and dependencies
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+!frontend/.env.example
+frontend/certs/*.pem
+frontend/certs/*.key
+frontend/certs/*.crt
